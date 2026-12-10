@@ -8,6 +8,7 @@ import { useCallback, useEffect, useState } from "react";
 import { getStudentList } from "./api/services/services.js";
 import Section from "./components/Section.jsx";
 import Table from "./components/Table.jsx";
+import {deleteStudent} from "./api/services/services.js";
 
 function App() {
     // Keep the student list here so both the table and form can use it.
@@ -65,6 +66,23 @@ function App() {
         setSelectedStudent(null);
     }
 
+    //edits the details of the student
+    function openEditForm(student) {
+        setSelectedStudent(student);
+        setIsSectionOpen(true);
+    }
+
+    //this delates the student from the api
+    async function handelDeleteStudent(studentId) {
+        try{
+            await deleteStudent(studentId);
+            await loadStudents();
+        }
+        catch(requestError){
+            setStudentListError(requestError.message);
+        }
+    }
+
     return (
         <>
             <header>
@@ -77,6 +95,8 @@ function App() {
                     students={students}
                     isLoading={isLoading}
                     error={studentListError}
+                    onEdit={openEditForm}
+                    onDelete={handelDeleteStudent}
                 />
 
                 <div className="actionBar">

@@ -2,8 +2,9 @@
 import "../styles/styles.css";
 import "../styles/models.css";
 import "../styles/font-awesome.min.css";
+import "../styles/all.min.css";
 
-function Table({ students, isLoading, error }) {
+function Table({ students, isLoading, error, onEdit, onDelete }) {
     // This component displays the values supplied by App.jsx.
     // App owns the list so it can refresh the table after a form save.
     return (
@@ -48,7 +49,25 @@ function Table({ students, isLoading, error }) {
                             <td>{student.studentName}</td>
                             <td>{student.studentGradYear}</td>
                             {/* Edit and delete buttons can be connected here later. */}
-                            <td></td>
+                            <td className="actionItems">
+                                <button
+                                    className="editButton"
+                                    type="button"
+                                    onClick={() => onEdit(student)}
+                                    aria-label={`Edit ${student.studentName}'s details.`}
+                                >
+                                    <i className="fas fa-pencil-alt"></i>
+                                </button>
+
+                                <button
+                                    className="deleteButton"
+                                    type="button"
+                                    onClick={() => onDelete(student.studentId)}
+                                    aria-label={`Delete ${student.studentName}.`}
+                                >
+                                    <i className="fa fa-trash"></i>
+                                </button>
+                            </td>
                         </tr>
                     ))}
             </tbody>
