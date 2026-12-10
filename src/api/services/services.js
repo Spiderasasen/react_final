@@ -1,3 +1,5 @@
+import {getStudentsURL} from "../constents/urlConstents.js";
+
 function buildFetchOptions(method,bodyObject) {
     let fetchOptions = {};
     fetchOptions.method = method.toLowerCase();
