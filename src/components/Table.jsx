@@ -56,7 +56,7 @@ function Table({ students, isLoading, error, onEdit, onDelete }) {
                                     onClick={() => onEdit(student)}
                                     aria-label={`Edit ${student.studentName}'s details.`}
                                 >
-                                    <i className="fas fa-pencil-alt"></i>
+                                    <i className="fas fa-pencil-alt">E</i>
                                 </button>
 
                                 <button
@@ -65,7 +65,7 @@ function Table({ students, isLoading, error, onEdit, onDelete }) {
                                     onClick={() => onDelete(student.studentId)}
                                     aria-label={`Delete ${student.studentName}.`}
                                 >
-                                    <i className="fa fa-trash"></i>
+                                    <i className="fa fa-trash">D</i>
                                 </button>
                             </td>
                         </tr>
