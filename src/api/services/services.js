@@ -19,23 +19,23 @@ async function makeAPICall(url,method,idParam,bodyObject) {
 }
 
 
-async function getStudentList() {
+export async function getStudentList() {
     let studentList = await makeAPICall(getStudentsURL,"get");
     return studentList;
 }
 
-async function loadStudents() {
+export async function loadStudents() {
     let studentList = await getStudentList();
     console.log(studentList);
     populateStudents(studentList);
 }
 
-async function getStudent(studentId) {
+export async function getStudent(studentId) {
     let student = await makeAPICall(getStudentURL,"get",studentId);
     return student;
 }
 
-async function addStudent(studentName,studentGradYear) {
+export async function addStudent(studentName,studentGradYear) {
     let newStudent = new Student(-1,studentName,studentGradYear);
     let studentResponse = await makeAPICall(createStudentURL,"post",undefined,newStudent);
     if (studentResponse) {
@@ -44,7 +44,7 @@ async function addStudent(studentName,studentGradYear) {
     }
 }
 
-async function editStudent(studentId,studentName,studentGradYear) {
+export async function editStudent(studentId,studentName,studentGradYear) {
     let editStudent = new Student(studentId,studentName,studentGradYear);
     let studentResponse = await makeAPICall(editStudentURL,"put",studentId,editStudent);
     if (studentResponse) {
@@ -53,7 +53,7 @@ async function editStudent(studentId,studentName,studentGradYear) {
     }
 }
 
-async function deleteStudent(studentId) {
+export async function deleteStudent(studentId) {
     let deleteResponse = await makeAPICall(deleteStudentURL,"delete",studentId);
     if (deleteResponse) {
         removeStudent(studentId);

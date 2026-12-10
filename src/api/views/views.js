@@ -7,7 +7,7 @@ function addTableCell(rowElement,cellNum,cellValue,className) {
     }
 }
 
-function populateStudents(studentList) {
+export function populateStudents(studentList) {
     let studentTableBody = document.getElementById("studentTableBody");
     console.log(studentTableBody);
     studentTableBody.innerHTML="";
@@ -23,7 +23,7 @@ function populateStudents(studentList) {
     }
 }
 
-function submitStudent() {
+export function submitStudent() {
     const formInputs = document.getElementById("studentForm").elements;
     const studentId = formInputs["studentId"].value;
     const studentName = formInputs["studentName"].value;
@@ -37,7 +37,7 @@ function submitStudent() {
 }
 
 //Student Model
-function showStudentPopup(studentId) {
+export function showStudentPopup(studentId) {
 
     const modal = document.querySelector(".modal");
     const overlay = document.querySelector(".overlay");
@@ -52,14 +52,14 @@ function showStudentPopup(studentId) {
 
 }
 
-async function setEditStudent(studentId) {
+export async function setEditStudent(studentId) {
     let popupTitle = document.getElementById("popupTitle");
     popupTitle.innerHTML="Edit Student";
     let student = await getStudent(studentId);
     mapStudent(student);
 }
 
-function setNewStudent() {
+export function setNewStudent() {
     let popupTitle = document.getElementById("popupTitle");
     popupTitle.innerHTML="Create Student";
     let studentId =  document.getElementById("studentId");
@@ -72,7 +72,7 @@ function setNewStudent() {
     studentGradYear.value = "";
 }
 
-function mapStudent(student) {
+export function mapStudent(student) {
     let studentId =  document.getElementById("studentId");
     studentId.value = student.studentId;
 
@@ -83,7 +83,7 @@ function mapStudent(student) {
     studentGradYear.value = student.studentGradYear;
 }
 
-function hideStudentPopup() {
+export function hideStudentPopup() {
     const modal = document.querySelector(".modal");
     const overlay = document.querySelector(".overlay");
 
@@ -91,7 +91,7 @@ function hideStudentPopup() {
     overlay.classList.add('hidden');
 }
 
-function removeStudent(studentId) {
+export function removeStudent(studentId) {
     let studentRow = document.getElementById("student"+studentId);
     studentRow.remove();
 }

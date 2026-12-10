@@ -5,7 +5,7 @@ const domain = "http://chronos.cs.elon.edu/ddiaz11/api";
 const studentPath = "student";
 const studentsPath = "students";
 
-const getStudentsURL = domain + "/" + studentsPath;
+export const getStudentsURL = domain + "/" + studentsPath;
 const baseStudentURL = domain + "/" + studentPath;
 const getStudentURL = baseStudentURL;
 const createStudentURL = baseStudentURL;
